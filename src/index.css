@@ -1,0 +1,539 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark space theme colors */
+    --background: 220 25% 8%;
+    --foreground: 0 0% 100%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Neon gradient colors */
+    --primary: 186 100% 50%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 152 100% 50%;
+    --secondary-foreground: 220 25% 8%;
+
+    --accent: 186 100% 50%;
+    --accent-foreground: 220 25% 8%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 0 0% 70%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 15%;
+    --ring: 186 100% 50%;
+
+    --radius: 1rem;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(186, 100%, 50%) 0%, hsl(152, 100%, 50%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(186, 100%, 50%) 0%, hsl(166, 100%, 50%) 100%);
+    --glass-bg: hsla(220, 20%, 12%, 0.6);
+    --glass-border: hsla(186, 100%, 50%, 0.2);
+    
+    /* Shadows and effects */
+    --shadow-glow: 0 0 40px hsla(186, 100%, 50%, 0.3);
+    --shadow-card: 0 8px 32px hsla(0, 0%, 0%, 0.4);
+    
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Animated space background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(ellipse at top, hsl(220, 40%, 15%) 0%, hsl(220, 25%, 8%) 50%),
+      radial-gradient(ellipse at bottom, hsl(240, 30%, 12%) 0%, hsl(220, 25%, 8%) 50%);
+    z-index: -2;
+  }
+  
+  /* Animated particles */
+  .particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+}
+
+@layer components {
+  /* Enhanced Glassmorphism card with micro-interactions */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsla(186, 100%, 50%, 0.1), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .glass-card:hover::before {
+    left: 100%;
+  }
+
+  .glass-card:hover {
+    border-color: hsla(186, 100%, 50%, 0.4);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 
+      var(--shadow-card),
+      0 0 30px hsla(186, 100%, 50%, 0.2),
+      inset 0 1px 0 hsla(186, 100%, 50%, 0.1);
+  }
+  
+  /* Enhanced Gradient text with shimmer effect */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease-in-out infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  /* Enhanced Neon button with pulse effect */
+  .neon-button {
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    border: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neon-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, hsla(186, 100%, 70%, 0.3) 0%, transparent 70%);
+    transition: all 0.6s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  .neon-button:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .neon-button:hover {
+    box-shadow: 
+      var(--shadow-glow),
+      0 0 50px hsla(186, 100%, 50%, 0.6),
+      inset 0 1px 0 hsla(186, 100%, 70%, 0.2);
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  .neon-button:active {
+    transform: translateY(-1px) scale(1.02);
+  }
+
+  /* Enhanced Hover lift effect with spring animation */
+  .hover-lift {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .hover-lift::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, hsla(186, 100%, 50%, 0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .hover-lift:hover::after {
+    opacity: 1;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-6px) rotate(0.5deg);
+    box-shadow: 
+      0 20px 60px hsla(186, 100%, 50%, 0.15),
+      0 8px 32px hsla(0, 0%, 0%, 0.3);
+  }
+
+  /* Enhanced Hover glow pulse with breathing effect */
+  .hover-glow-pulse {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .hover-glow-pulse:hover {
+    box-shadow: 
+      0 0 40px hsla(186, 100%, 50%, 0.5),
+      0 0 80px hsla(186, 100%, 50%, 0.3),
+      0 0 120px hsla(186, 100%, 50%, 0.1);
+    animation: breathe 2s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  /* Fade-in-up animation for sections */
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered animation for child elements */
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+  .stagger-children > *:nth-child(7) { animation-delay: 0.7s; }
+
+  @keyframes slideInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Interactive button with ripple effect */
+  .btn-ripple {
+    position: relative;
+    overflow: hidden;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .btn-ripple::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: hsla(186, 100%, 70%, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-ripple:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* Floating animation */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Glow animation for special elements */
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px hsla(186, 100%, 50%, 0.5);
+    }
+    to {
+      box-shadow: 0 0 30px hsla(186, 100%, 50%, 0.8);
+    }
+  }
+
+  /* Enhanced cursor blink with smooth fade */
+  .cursor-blink::after {
+    content: '|';
+    animation: smoothBlink 1.5s ease-in-out infinite;
+    margin-left: 2px;
+  }
+
+  @keyframes smoothBlink {
+    0%, 45% { opacity: 1; }
+    55%, 100% { opacity: 0; }
+  }
+
+  /* Magnetic hover effect for social icons */
+  .magnetic-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .magnetic-hover:hover {
+    transform: translateY(-3px) rotate(5deg) scale(1.1);
+    filter: brightness(1.2);
+  }
+
+  /* Enhanced CV Download Button with Rounded Corners and Color Fill */
+  .cv-download-btn {
+    position: relative;
+    border-radius: 9999px; /* Full rounded */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .cv-download-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsla(186, 100%, 50%, 0.6), hsla(152, 100%, 50%, 0.6), transparent);
+    transition: left 0.6s ease;
+    border-radius: inherit;
+  }
+
+  .cv-download-btn:hover::before {
+    left: 100%;
+  }
+
+  .cv-download-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, hsla(186, 100%, 50%, 0.1), hsla(152, 100%, 50%, 0.1));
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .cv-download-btn:hover::after {
+    opacity: 1;
+  }
+
+  .cv-download-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+      0 15px 50px hsla(186, 100%, 50%, 0.4),
+      0 0 0 2px hsla(186, 100%, 50%, 0.3),
+      inset 0 1px 0 hsla(186, 100%, 70%, 0.3);
+    background: linear-gradient(135deg, hsla(186, 100%, 50%, 0.2), hsla(152, 100%, 50%, 0.2));
+  }
+
+  .cv-download-btn:active {
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  /* Enhanced Project Button */
+  .project-btn {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid hsla(186, 100%, 50%, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, hsla(186, 100%, 50%, 0.4) 0%, transparent 70%);
+    transition: all 0.6s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  .project-btn:hover::after {
+    width: 200px;
+    height: 200px;
+  }
+
+  .project-btn:hover {
+    border-color: hsla(186, 100%, 50%, 0.6);
+    background: rgba(0, 212, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px hsla(186, 100%, 50%, 0.2);
+  }
+
+  /* Contact Form Button */
+  .contact-btn {
+    background: var(--gradient-primary);
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .contact-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, hsl(186, 100%, 50%), hsl(152, 100%, 50%), hsl(186, 100%, 50%));
+    border-radius: inherit;
+    z-index: -1;
+    animation: borderRotate 3s linear infinite;
+  }
+
+  .contact-btn::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: var(--gradient-primary);
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  @keyframes borderRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .contact-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+      0 15px 40px hsla(186, 100%, 50%, 0.4),
+      0 0 0 1px hsla(186, 100%, 50%, 0.2);
+  }
+
+  /* Navigation Button */
+  .nav-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .nav-btn:hover {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: rgba(0, 212, 255, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+  }
+
+  /* Hire Me Button Enhancement */
+  .hire-me-btn {
+    background: var(--gradient-primary);
+    position: relative;
+    overflow: hidden;
+    border: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hire-me-btn::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+      hsl(186, 100%, 50%), 
+      hsl(152, 100%, 50%), 
+      hsl(273, 100%, 50%), 
+      hsl(186, 100%, 50%)
+    );
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: gradientRotate 4s linear infinite;
+  }
+
+  .hire-me-btn:hover::before {
+    opacity: 1;
+  }
+
+  @keyframes gradientRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .hire-me-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+      0 20px 60px hsla(186, 100%, 50%, 0.4),
+      0 0 0 1px hsla(186, 100%, 50%, 0.3);
+  }
+
+  .hire-me-btn:active {
+    transform: translateY(-2px) scale(1.03);
+  }
+}
