@@ -34,7 +34,9 @@ jobs:
         run: npm ci
         
       - name: Build
-        run: npm run build
+        run: |
+          export GITHUB_PAGES=true
+          npm run build
         
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
