@@ -1,28 +1,5 @@
-# Welcome to your Lovable project
+# Welcome to MY Portfolio project
 
-## Project info
-
-**URL**: https://lovable.dev/projects/3f108b98-91d9-4b9c-8c0d-2cd9a454d220
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/3f108b98-91d9-4b9c-8c0d-2cd9a454d220) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
 # Step 1: Clone the repository using the project's Git URL.
 git clone <YOUR_GIT_URL>
 
@@ -62,12 +39,40 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/3f108b98-91d9-4b9c-8c0d-2cd9a454d220) and click on Share -> Publish.
+### GitHub Pages Deployment
 
-## Can I connect a custom domain to my Lovable project?
+This project is configured for automatic deployment to GitHub Pages. Here's how it works:
 
-Yes, you can!
+1. **Automatic Deployment**: Every time you push to the `main` branch, GitHub Actions will automatically build and deploy your portfolio.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+2. **Manual Deployment Steps**:
+   ```bash
+   # Build the project locally (optional, for testing)
+   npm run build
+   
+   # Commit and push your changes
+   git add .
+   git commit -m "Update portfolio"
+   git push origin main
+   ```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+3. **GitHub Pages Settings**:
+   - Go to your repository settings
+   - Navigate to "Pages" section
+   - Set source to "GitHub Actions"
+   - Your site will be available at: `https://itsarbab0.github.io/arbabkareem.github.io/`
+
+4. **Build Process**: The GitHub Action workflow will:
+   - Install dependencies
+   - Build the Vite React application
+   - Deploy the `dist` folder to GitHub Pages
+
+### Local Preview
+```bash
+# Preview the built version locally
+npm run build
+npm run preview
+```
+
+
+
