@@ -88,7 +88,7 @@ const Hero = () => {
               <Github size={20} />
             </a>
             <a 
-              href="https://linkedin.com/in/arbab-kareem" 
+              href="https://www.linkedin.com/in/arbabkareem" 
               target="_blank" 
               rel="noopener noreferrer"
               className="glass-card p-3 hover:bg-accent/10 transition-all magnetic-hover"
