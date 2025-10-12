@@ -41,19 +41,19 @@ const About = () => {
           <div className="space-y-6">
             <h3 className="text-3xl font-bold gradient-text mb-4">Arbab Kareem</h3>
             <p className="text-xl text-accent font-semibold">
-              AI Agent Developer | ML Engineer
+              AI Agent Developer | ML Engineer | Generative AI Media Creator
             </p>
 
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
                 I am a passionate Computer Science student at <span className="text-accent font-semibold">FAST NUCES</span>, 
-                specializing in AI agents, computer vision, and web development. My journey into technology has been 
+                specializing in <span className="text-accent">AI media creation</span>, AI agents, computer vision, and web development. My journey into technology has been 
                 driven by a desire to create intelligent solutions that make a real impact.
               </p>
               
               <p>
                 My work spans designing and deploying autonomous AI agents using <span className="text-accent">N8N</span> and 
-                generative AI models, building end-to-end machine learning systems with <span className="text-accent">YOLO</span> and 
+                generative AI models, crafting <span className="text-accent">AI media pipelines</span> that generate and refine visuals, building end-to-end machine learning systems with <span className="text-accent">YOLO</span> and 
                 <span className="text-accent"> DeepSORT</span>, and crafting robust full-stack applications using modern frameworks 
                 like <span className="text-accent">MERN</span> and <span className="text-accent">Django</span>.
               </p>
